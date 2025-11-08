@@ -1,0 +1,1474 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran Permohonan Laporan Perubatan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .login-section {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .login-section input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .login-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info span {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .change-password-btn {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            display: none;
+        }
+        
+        .form-section, .data-section, .report-section {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-edit {
+            background-color: #f39c12;
+        }
+        
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+        
+        .btn-print {
+            background-color: #27ae60;
+        }
+        
+        .btn-verify {
+            background-color: #9b59b6;
+        }
+        
+        .btn-report {
+            background-color: #e67e22;
+        }
+        
+        .btn-edit:hover {
+            background-color: #d68910;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-print:hover {
+            background-color: #219a52;
+        }
+        
+        .btn-verify:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-report:hover {
+            background-color: #d35400;
+        }
+        
+        .search-box {
+            margin-bottom: 15px;
+        }
+        
+        .alert {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-ditolak {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .status-siap {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .status-proses {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .payment-info {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+        }
+        
+        .modal h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .jpn-info {
+            background-color: #e8f4fd;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .jpn-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .jpn-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .jpn-detail-item {
+            margin-bottom: 8px;
+        }
+        
+        .jpn-detail-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .loading {
+            display: none;
+            color: #3498db;
+            font-style: italic;
+        }
+        
+        .verify-btn {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .report-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-end;
+        }
+        
+        .report-controls .form-group {
+            margin-bottom: 0;
+        }
+        
+        .report-summary {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        
+        .summary-label {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* Styles untuk cetakan */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printSection, #printSection * {
+                visibility: visible;
+            }
+            #printSection {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            #monthlyReportSection, #monthlyReportSection * {
+                visibility: visible;
+            }
+            #monthlyReportSection {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+        
+        .print-header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .print-details {
+            margin-bottom: 20px;
+        }
+        
+        .print-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .print-label {
+            font-weight: bold;
+            width: 200px;
+        }
+        
+        .print-value {
+            flex: 1;
+        }
+        
+        .doctor-signature {
+            margin-top: 50px;
+            text-align: right;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 300px;
+            margin-top: 60px;
+            margin-left: auto;
+        }
+        
+        .monthly-report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .monthly-report-table th,
+        .monthly-report-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .monthly-report-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .report-footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Sistem Pendaftaran Permohonan Laporan Perubatan</h1>
+                <div class="subtitle">Klinik Kesihatan Sibujaya - Sistem Pengurusan Laporan Perubatan</div>
+            </div>
+            <div class="login-section" id="loginSection">
+                <input type="text" id="username" placeholder="ID Pengguna">
+                <input type="password" id="password" placeholder="Kata Laluan">
+                <button class="login-btn" id="loginBtn">Log Masuk</button>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="userDisplayName">Pengguna</span>
+                <button class="change-password-btn" id="changePasswordBtn">Tukar Password</button>
+                <button class="logout-btn" id="logoutBtn">Log Keluar</button>
+            </div>
+        </div>
+        
+        <div class="alert" id="alertMessage"></div>
+        
+        <div class="main-content" id="mainContent">
+            <div class="form-section">
+                <h2>Pendaftaran Permohonan Baru</h2>
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="referenceNumber">No. Rujukan Laporan</label>
+                            <input type="text" id="referenceNumber" placeholder="Contoh: REF/2023/MED/001" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="icNumber">No. IC</label>
+                            <input type="text" id="icNumber" placeholder="Contoh: 900101-01-1234" required>
+                            <button type="button" class="verify-btn" id="verifyICBtn">Dapatkan Maklumat JPN</button>
+                            <div class="loading" id="icLoading">Mendapatkan maklumat dari JPN...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Maklumat dari JPN -->
+                    <div class="jpn-info" id="jpnInfo">
+                        <h4>Maklumat dari Jabatan Pendaftaran Negara (JPN)</h4>
+                        <div class="jpn-details">
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Nama:</span>
+                                <span id="jpnName">-</span>
+                            </div>
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Tarikh Lahir:</span>
+                                <span id="jpnDob">-</span>
+                            </div>
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Jantina:</span>
+                                <span id="jpnGender">-</span>
+                            </div>
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Warganegara:</span>
+                                <span id="jpnCitizenship">-</span>
+                            </div>
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Alamat:</span>
+                                <span id="jpnAddress">-</span>
+                            </div>
+                            <div class="jpn-detail-item">
+                                <span class="jpn-detail-label">Status:</span>
+                                <span id="jpnStatus">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Nama Pesakit</label>
+                            <input type="text" id="patientName" placeholder="Contoh: Ahmad bin Abdullah" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="doctorName">Nama Doctor</label>
+                            <input type="text" id="doctorName" placeholder="Contoh: Dr. Siti binti Rahman" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportType">Jenis Laporan</label>
+                            <select id="reportType" required>
+                                <option value="">Sila Pilih</option>
+                                <option value="Laporan Perubatan">Laporan Perubatan Umum</option>
+                                <option value="Laporan Pemeriksaan Kesihatan">Laporan Pemeriksaan Kesihatan</option>
+                                <option value="Laporan Kemalangan">Laporan Kemalangan</option>
+                                <option value="Laporan Pembedahan">Laporan Pembedahan</option>
+                                <option value="Laporan Pakar">Laporan Pakar</option>
+                                <option value="Lain-lain">Lain-lain</option>
+                            </select>
+                        </div>
+                        
+			<div class="form-row">
+                            <label for="insuranceType">Perkara</label>
+                            <select id="insuranceType">
+                                <option value="">Sila Pilih</option>
+                                <option value="Insurans">Insurans</option>
+                                <option value="KWSP">KWSP</option>
+                                <option value="SOCSO">SOCSO</option>
+                                <option value="Lain-lain">Lain-lain</option>
+                            </select>
+                        </div>
+                        
+		
+
+                        <div class="form-group">
+                            <label for="applicationDate">Tarikh Permohonan</label>
+                            <input type="date" id="applicationDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="completionDate">Tarikh Laporan Siap</label>
+                            <input type="date" id="completionDate">
+                        </div>
+                        
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="insuranceType">Perkara</label>
+                            <select id="insuranceType">
+                                <option value="">Sila Pilih</option>
+                                <option value="Insurans">Insurans</option>
+                                <option value="KWSP">KWSP</option>
+                                <option value="SOCSO">SOCSO</option>
+                                <option value="Lain-lain">Lain-lain</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiptNumber">No. Resit Bayaran</label>
+                            <input type="text" id="receiptNumber" placeholder="Contoh: RES/2023/001">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="paymentAmount">Jumlah Bayaran (RM)</label>
+                            <input type="number" id="paymentAmount" placeholder="0.00" step="0.01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paymentDate">Tarikh Pembayaran</label>
+                            <input type="date" id="paymentDate">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn">Daftar Permohonan</button>
+                    <button type="button" id="updateBtn" style="display:none;">Kemaskini Permohonan</button>
+                    <button type="button" id="cancelBtn" style="display:none; background-color: #95a5a6;">Batal</button>
+                </form>
+            </div>
+            
+            <div class="data-section">
+                <h2>Senarai Permohonan</h2>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Carian mengikut No. IC, No. Rujukan atau Nama Pesakit...">
+                </div>
+                
+                <table id="applicationsTable">
+                    <thead>
+                        <tr>
+                            <th>No. Rujukan</th>
+                            <th>No. IC</th>
+                            <th>Nama Pesakit</th>
+                            <th>Jenis Laporan</th>
+                            <th>Nama Doctor</th>
+                            <th>Status</th>
+                            <th>Tarikh Permohonan</th>
+                            <th>Bayaran</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsList">
+                        <!-- Data akan dipaparkan di sini -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bahagian Laporan Bulanan -->
+            <div class="report-section">
+                <h2>Laporan Bulanan</h2>
+                
+                <div class="report-controls">
+                    <div class="form-group">
+                        <label for="reportMonth">Pilih Bulan</label>
+                        <input type="month" id="reportMonth" required>
+                    </div>
+                    <button class="btn-report" id="generateReportBtn">Jana Laporan Bulanan</button>
+                    <button class="btn-print" id="printMonthlyReportBtn" style="display:none;">Cetak Laporan</button>
+                </div>
+                
+                <div id="monthlyReportContent" style="display:none;">
+                    <div class="report-summary">
+                        <h3>Ringkasan Bulanan</h3>
+                        <div class="summary-grid" id="summaryGrid">
+                            <!-- Summary cards akan diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <h3>Senarai Terperinci Permohonan</h3>
+                    <table class="monthly-report-table" id="monthlyReportTable">
+                        <thead>
+                            <tr>
+                                <th>Bil</th>
+                                <th>No. Rujukan</th>
+                                <th>No. IC</th>
+                                <th>Nama Pesakit</th>
+                                <th>Jenis Laporan</th>
+                                <th>Status</th>
+                                <th>Tarikh Permohonan</th>
+                                <th>Jumlah Bayaran (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyReportList">
+                            <!-- Data laporan bulanan akan dipaparkan di sini -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="report-footer">
+                        <p>** Laporan ini dijana secara automatik oleh Sistem Pengurusan Laporan Perubatan Klinik Kesihatan Sibujaya **</p>
+                        <p>Dicetak pada: <span id="reportGenerationDate"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tukar Password -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h3>Tukar Kata Laluan</h3>
+            <div class="form-group">
+                <label for="currentPassword">Kata Laluan Semasa</label>
+                <input type="password" id="currentPassword">
+            </div>
+            <div class="form-group">
+                <label for="newPassword">Kata Laluan Baru</label>
+                <input type="password" id="newPassword">
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Sahkan Kata Laluan Baru</label>
+                <input type="password" id="confirmPassword">
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelPasswordBtn" style="background-color: #95a5a6;">Batal</button>
+                <button id="savePasswordBtn">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section untuk cetakan laporan individu -->
+    <div id="printSection" style="display: none;">
+        <div class="print-header">
+            <h1>LAPORAN PERUBATAN</h1>
+            <p>Klinik Kesihatan Sibujaya</p>
+        </div>
+        
+        <div class="print-details">
+            <div class="print-row">
+                <div class="print-label">No. Rujukan:</div>
+                <div class="print-value" id="printRefNo"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">No. IC Pesakit:</div>
+                <div class="print-value" id="printIC"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Nama Pesakit:</div>
+                <div class="print-value" id="printPatientName"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Jenis Laporan:</div>
+                <div class="print-value" id="printReportType"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Nama Doctor:</div>
+                <div class="print-value" id="printDoctorName"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Tarikh Permohonan:</div>
+                <div class="print-value" id="printAppDate"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Tarikh Laporan Siap:</div>
+                <div class="print-value" id="printCompDate"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Status:</div>
+                <div class="print-value" id="printStatus"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Perkara:</div>
+                <div class="print-value" id="printInsurance"></div>
+            </div>
+            <div class="print-row">
+                <div class="print-label">Maklumat Bayaran:</div>
+                <div class="print-value" id="printPayment"></div>
+            </div>
+        </div>
+        
+        <div class="doctor-signature">
+            <p>Disediakan oleh,</p>
+            <div class="signature-line"></div>
+            <p><strong id="printDoctorSig"></strong></p>
+            <p>Doctor Perubatan</p>
+        </div>
+        
+        <div style="margin-top: 30px; font-size: 12px; color: #666;">
+            <p>** Laporan ini adalah sulit dan hanya untuk tujuan perubatan **</p>
+            <p>Dicetak pada: <span id="printDate"></span></p>
+        </div>
+    </div>
+
+    <!-- Section untuk cetakan laporan bulanan -->
+    <div id="monthlyReportSection" style="display: none;">
+        <div class="print-header">
+            <h1>LAPORAN BULANAN PERUBATAN</h1>
+            <p>Klinik Kesihatan Sibujaya</p>
+            <h3 id="monthlyReportTitle"></h3>
+        </div>
+        
+        <div class="print-details">
+            <div id="monthlyReportPrintContent">
+                <!-- Kandungan laporan bulanan akan diisi di sini -->
+            </div>
+        </div>
+        
+        <div class="report-footer">
+            <p>** Laporan ini dijana secara automatik oleh Sistem Pengurusan Laporan Perubatan Klinik Kesihatan Sibujaya **</p>
+            <p>Dicetak pada: <span id="monthlyPrintDate"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Set tarikh hari ini sebagai default untuk tarikh permohonan dan laporan bulanan
+        const today = new Date();
+        document.getElementById('applicationDate').valueAsDate = today;
+        document.getElementById('reportMonth').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+        
+        // Data pengguna (boleh ditukar)
+        let users = JSON.parse(localStorage.getItem('medicalSystemUsers')) || [
+            { username: "admin", password: "admin123", name: "Pentadbir Sistem" }
+        ];
+        
+        // Pangkalan data simulasi JPN
+        const jpnDatabase = {
+            "900101-01-1234": {
+                name: "Ahmad bin Abdullah",
+                dob: "1990-01-01",
+                gender: "Lelaki",
+                citizenship: "Warganegara Malaysia",
+                address: "No. 123, Jalan Merdeka, 50000 Kuala Lumpur",
+                status: "Aktif"
+            },
+            "910202-02-2345": {
+                name: "Siti binti Rahman",
+                dob: "1991-02-02",
+                gender: "Perempuan",
+                citizenship: "Warganegara Malaysia",
+                address: "No. 456, Jalan Damai, 50100 Kuala Lumpur",
+                status: "Aktif"
+            },
+            "920303-03-3456": {
+                name: "Mohd Ali bin Hassan",
+                dob: "1992-03-03",
+                gender: "Lelaki",
+                citizenship: "Warganegara Malaysia",
+                address: "No. 789, Jalan Sejahtera, 50200 Kuala Lumpur",
+                status: "Aktif"
+            },
+            "930404-04-4567": {
+                name: "Aishah binti Ismail",
+                dob: "1993-04-04",
+                gender: "Perempuan",
+                citizenship: "Warganegara Malaysia",
+                address: "No. 321, Jalan Bahagia, 50300 Kuala Lumpur",
+                status: "Aktif"
+            },
+            "940505-05-5678": {
+                name: "Lim Wei Ming",
+                dob: "1994-05-05",
+                gender: "Lelaki",
+                citizenship: "Warganegara Malaysia",
+                address: "No. 654, Jalan Harmoni, 50400 Kuala Lumpur",
+                status: "Aktif"
+            }
+        };
+        
+        // Muat data dari localStorage apabila halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Semak jika pengguna sudah log masuk
+            const loggedInUser = localStorage.getItem('medicalSystemLoggedIn');
+            if (loggedInUser) {
+                const user = JSON.parse(loggedInUser);
+                showMainContent(user);
+            }
+            
+            loadApplications();
+            
+            // Event listener untuk butang verify IC
+            document.getElementById('verifyICBtn').addEventListener('click', verifyICWithJPN);
+            
+            // Event listener untuk laporan bulanan
+            document.getElementById('generateReportBtn').addEventListener('click', generateMonthlyReport);
+            document.getElementById('printMonthlyReportBtn').addEventListener('click', printMonthlyReport);
+            
+            // Auto-verify apabila IC diubah
+            document.getElementById('icNumber').addEventListener('blur', function() {
+                if (this.value.length >= 12) {
+                    verifyICWithJPN();
+                }
+            });
+        });
+        
+        // Fungsi untuk memaparkan mesej alert
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alertMessage');
+            alertDiv.textContent = message;
+            alertDiv.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Fungsi untuk verify IC dengan JPN
+        function verifyICWithJPN() {
+            const icNumber = document.getElementById('icNumber').value.trim();
+            
+            if (!icNumber) {
+                showAlert('Sila masukkan No. IC terlebih dahulu.', 'error');
+                return;
+            }
+            
+            const icRegex = /^\d{6}-\d{2}-\d{4}$/;
+            if (!icRegex.test(icNumber)) {
+                showAlert('Format No. IC tidak sah. Gunakan format: 900101-01-1234', 'error');
+                return;
+            }
+            
+            document.getElementById('icLoading').style.display = 'block';
+            document.getElementById('jpnInfo').style.display = 'none';
+            
+            setTimeout(() => {
+                document.getElementById('icLoading').style.display = 'none';
+                
+                if (jpnDatabase[icNumber]) {
+                    const jpnData = jpnDatabase[icNumber];
+                    
+                    document.getElementById('jpnName').textContent = jpnData.name;
+                    document.getElementById('jpnDob').textContent = jpnData.dob;
+                    document.getElementById('jpnGender').textContent = jpnData.gender;
+                    document.getElementById('jpnCitizenship').textContent = jpnData.citizenship;
+                    document.getElementById('jpnAddress').textContent = jpnData.address;
+                    document.getElementById('jpnStatus').textContent = jpnData.status;
+                    
+                    document.getElementById('patientName').value = jpnData.name;
+                    
+                    document.getElementById('jpnInfo').style.display = 'block';
+                    
+                    showAlert('Maklumat berjaya diperoleh dari JPN!', 'success');
+                } else {
+                    showAlert('No. IC tidak ditemui dalam pangkalan data JPN.', 'error');
+                    document.getElementById('jpnInfo').style.display = 'none';
+                }
+            }, 1500);
+        }
+        
+        // Jana laporan bulanan
+        function generateMonthlyReport() {
+            const reportMonth = document.getElementById('reportMonth').value;
+            
+            if (!reportMonth) {
+                showAlert('Sila pilih bulan untuk jana laporan.', 'error');
+                return;
+            }
+            
+            const applications = getApplications();
+            const [year, month] = reportMonth.split('-');
+            
+            // Filter aplikasi berdasarkan bulan yang dipilih
+            const monthlyApplications = applications.filter(app => {
+                const appDate = new Date(app.applicationDate);
+                return appDate.getFullYear() == year && (appDate.getMonth() + 1) == month;
+            });
+            
+            if (monthlyApplications.length === 0) {
+                showAlert('Tiada permohonan ditemui untuk bulan yang dipilih.', 'error');
+                document.getElementById('monthlyReportContent').style.display = 'none';
+                document.getElementById('printMonthlyReportBtn').style.display = 'none';
+                return;
+            }
+            
+            // Kira statistik
+            const totalApplications = monthlyApplications.length;
+            const completedApplications = monthlyApplications.filter(app => app.status === 'Siap').length;
+            const inProgressApplications = monthlyApplications.filter(app => app.status === 'Dalam Proses').length;
+            const rejectedApplications = monthlyApplications.filter(app => app.status === 'Ditolak').length;
+            
+            const totalRevenue = monthlyApplications.reduce((sum, app) => {
+                return sum + (parseFloat(app.paymentAmount) || 0);
+            }, 0);
+            
+            // Paparkan ringkasan
+            const summaryGrid = document.getElementById('summaryGrid');
+            summaryGrid.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-label">Jumlah Permohonan</div>
+                    <div class="summary-value">${totalApplications}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Laporan Siap</div>
+                    <div class="summary-value">${completedApplications}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Dalam Proses</div>
+                    <div class="summary-value">${inProgressApplications}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Ditolak</div>
+                    <div class="summary-value">${rejectedApplications}</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Jumlah Hasil (RM)</div>
+                    <div class="summary-value">${totalRevenue.toFixed(2)}</div>
+                </div>
+            `;
+            
+            // Paparkan senarai terperinci
+            const monthlyReportList = document.getElementById('monthlyReportList');
+            monthlyReportList.innerHTML = '';
+            
+            monthlyApplications.forEach((app, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${app.referenceNumber}</td>
+                    <td>${app.icNumber}</td>
+                    <td>${app.patientName}</td>
+                    <td>${app.reportType}</td>
+                    <td>${app.status}</td>
+                    <td>${app.applicationDate}</td>
+                    <td>${parseFloat(app.paymentAmount || 0).toFixed(2)}</td>
+                `;
+                monthlyReportList.appendChild(row);
+            });
+            
+            // Set tarikh generation
+            document.getElementById('reportGenerationDate').textContent = new Date().toLocaleDateString('ms-MY');
+            
+            // Tunjukkan kandungan laporan dan butang cetak
+            document.getElementById('monthlyReportContent').style.display = 'block';
+            document.getElementById('printMonthlyReportBtn').style.display = 'inline-block';
+            
+            showAlert(`Laporan bulanan untuk ${getMonthName(month)} ${year} berjaya dijana!`, 'success');
+        }
+        
+        // Cetak laporan bulanan
+        function printMonthlyReport() {
+            const reportMonth = document.getElementById('reportMonth').value;
+            const [year, month] = reportMonth.split('-');
+            const monthName = getMonthName(month);
+            
+            // Set tajuk laporan
+            document.getElementById('monthlyReportTitle').textContent = `Laporan Bulanan - ${monthName} ${year}`;
+            
+            // Salin kandungan ke section cetakan
+            const reportContent = document.getElementById('monthlyReportContent').innerHTML;
+            document.getElementById('monthlyReportPrintContent').innerHTML = reportContent;
+            
+            // Set tarikh cetakan
+            document.getElementById('monthlyPrintDate').textContent = new Date().toLocaleDateString('ms-MY');
+            
+            // Cetak
+            document.getElementById('monthlyReportSection').style.display = 'block';
+            window.print();
+            document.getElementById('monthlyReportSection').style.display = 'none';
+            
+            showAlert('Laporan bulanan sedang dicetak...', 'success');
+        }
+        
+        // Dapatkan nama bulan
+        function getMonthName(month) {
+            const months = [
+                'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+                'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+            ];
+            return months[parseInt(month) - 1];
+        }
+        
+        // Log masuk
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showAlert('Sila masukkan ID pengguna dan kata laluan.', 'error');
+                return;
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('medicalSystemLoggedIn', JSON.stringify(user));
+                showMainContent(user);
+                showAlert('Log masuk berjaya! Selamat datang ' + user.name, 'success');
+            } else {
+                showAlert('ID pengguna atau kata laluan tidak betul.', 'error');
+            }
+        });
+        
+        // Log keluar
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('medicalSystemLoggedIn');
+            document.getElementById('loginSection').style.display = 'flex';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showAlert('Anda telah log keluar.', 'success');
+        });
+        
+        // Paparkan kandungan utama selepas log masuk
+        function showMainContent(user) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('userDisplayName').textContent = user.name;
+            document.getElementById('mainContent').style.display = 'block';
+        }
+        
+        // Tukar password
+        document.getElementById('changePasswordBtn').addEventListener('click', function() {
+            document.getElementById('passwordModal').style.display = 'flex';
+        });
+        
+        document.getElementById('cancelPasswordBtn').addEventListener('click', function() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        });
+        
+        document.getElementById('savePasswordBtn').addEventListener('click', function() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showAlert('Sila isi semua ruangan.', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showAlert('Kata laluan baru dan pengesahan tidak sepadan.', 'error');
+                return;
+            }
+            
+            const loggedInUser = JSON.parse(localStorage.getItem('medicalSystemLoggedIn'));
+            const userIndex = users.findIndex(u => u.username === loggedInUser.username);
+            
+            if (users[userIndex].password !== currentPassword) {
+                showAlert('Kata laluan semasa tidak betul.', 'error');
+                return;
+            }
+            
+            users[userIndex].password = newPassword;
+            localStorage.setItem('medicalSystemUsers', JSON.stringify(users));
+            
+            loggedInUser.password = newPassword;
+            localStorage.setItem('medicalSystemLoggedIn', JSON.stringify(loggedInUser));
+            
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            showAlert('Kata laluan berjaya ditukar!', 'success');
+        });
+        
+        // Dapatkan semua permohonan dari localStorage
+        function getApplications() {
+            const applications = localStorage.getItem('medicalReports');
+            return applications ? JSON.parse(applications) : [];
+        }
+        
+        // Simpan permohonan ke localStorage
+        function saveApplications(applications) {
+            localStorage.setItem('medicalReports', JSON.stringify(applications));
+        }
+        
+        // Muat dan papar semua permohonan
+        function loadApplications() {
+            const applications = getApplications();
+            const applicationsList = document.getElementById('applicationsList');
+            
+            applicationsList.innerHTML = '';
+            
+            if (applications.length === 0) {
+                applicationsList.innerHTML = '<tr><td colspan="9" style="text-align: center;">Tiada permohonan didaftarkan.</td></tr>';
+                return;
+            }
+            
+            applications.forEach((application, index) => {
+                const row = document.createElement('tr');
+                
+                let statusClass = 'status-proses';
+                if (application.status === 'Ditolak') statusClass = 'status-ditolak';
+                else if (application.status === 'Siap') statusClass = 'status-siap';
+                else if (application.status === 'Dalam Proses') statusClass = 'status-proses';
+                
+                let paymentInfo = '-';
+                if (application.receiptNumber && application.paymentAmount) {
+                    paymentInfo = `<div class="payment-info">${application.receiptNumber}<br>RM ${parseFloat(application.paymentAmount).toFixed(2)}</div>`;
+                }
+                
+                row.innerHTML = `
+                    <td>${application.referenceNumber}</td>
+                    <td>${application.icNumber}</td>
+                    <td>${application.patientName}</td>
+                    <td>${application.reportType}</td>
+                    <td>${application.doctorName}</td>
+                    <td class="${statusClass}">${application.status}</td>
+                    <td>${application.applicationDate}</td>
+                    <td>${paymentInfo}</td>
+                    <td class="actions">
+                        <button class="btn-edit" onclick="editApplication(${index})">Edit</button>
+                        <button class="btn-delete" onclick="deleteApplication(${index})">Padam</button>
+                        <button class="btn-print" onclick="printApplication(${index})">Cetak</button>
+                        <button class="btn-verify" onclick="verifyExistingApplication(${index})">Semak JPN</button>
+                    </td>
+                `;
+                
+                applicationsList.appendChild(row);
+            });
+        }
+        
+        // Tambah permohonan baru
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!localStorage.getItem('medicalSystemLoggedIn')) {
+                showAlert('Sila log masuk untuk mendaftar permohonan.', 'error');
+                return;
+            }
+            
+            const referenceNumber = document.getElementById('referenceNumber').value;
+            const icNumber = document.getElementById('icNumber').value;
+            const patientName = document.getElementById('patientName').value;
+            const doctorName = document.getElementById('doctorName').value;
+            const reportType = document.getElementById('reportType').value;
+            const applicationDate = document.getElementById('applicationDate').value;
+            const completionDate = document.getElementById('completionDate').value;
+            const status = document.getElementById('status').value;
+            const insuranceType = document.getElementById('insuranceType').value;
+            const receiptNumber = document.getElementById('receiptNumber').value;
+            const paymentAmount = document.getElementById('paymentAmount').value;
+            const paymentDate = document.getElementById('paymentDate').value;
+            
+            const applications = getApplications();
+            const existingApplication = applications.find(app => app.referenceNumber === referenceNumber);
+            
+            if (existingApplication) {
+                showAlert('No. Rujukan sudah wujud dalam sistem. Sila gunakan no rujukan lain.', 'error');
+                return;
+            }
+            
+            const newApplication = {
+                referenceNumber,
+                icNumber,
+                patientName,
+                doctorName,
+                reportType,
+                applicationDate,
+                completionDate,
+                status,
+                insuranceType,
+                receiptNumber,
+                paymentAmount,
+                paymentDate
+            };
+            
+            applications.push(newApplication);
+            saveApplications(applications);
+            loadApplications();
+            
+            showAlert('Permohonan berjaya didaftarkan!', 'success');
+            document.getElementById('registrationForm').reset();
+            document.getElementById('applicationDate').valueAsDate = new Date();
+            document.getElementById('jpnInfo').style.display = 'none';
+        });
+        
+        // Edit permohonan
+        let editIndex = null;
+        
+        function editApplication(index) {
+            const applications = getApplications();
+            const application = applications[index];
+            
+            document.getElementById('referenceNumber').value = application.referenceNumber;
+            document.getElementById('icNumber').value = application.icNumber;
+            document.getElementById('patientName').value = application.patientName;
+            document.getElementById('doctorName').value = application.doctorName;
+            document.getElementById('reportType').value = application.reportType;
+            document.getElementById('applicationDate').value = application.applicationDate;
+            document.getElementById('completionDate').value = application.completionDate || '';
+            document.getElementById('status').value = application.status;
+            document.getElementById('insuranceType').value = application.insuranceType || '';
+            document.getElementById('receiptNumber').value = application.receiptNumber || '';
+            document.getElementById('paymentAmount').value = application.paymentAmount || '';
+            document.getElementById('paymentDate').value = application.paymentDate || '';
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('updateBtn').style.display = 'inline-block';
+            document.getElementById('cancelBtn').style.display = 'inline-block';
+            
+            editIndex = index;
+        }
+        
+        // Kemaskini permohonan
+        document.getElementById('updateBtn').addEventListener('click', function() {
+            if (editIndex === null) return;
+            
+            const applications = getApplications();
+            const application = applications[editIndex];
+            
+            application.referenceNumber = document.getElementById('referenceNumber').value;
+            application.icNumber = document.getElementById('icNumber').value;
+            application.patientName = document.getElementById('patientName').value;
+            application.doctorName = document.getElementById('doctorName').value;
+            application.reportType = document.getElementById('reportType').value;
+            application.applicationDate = document.getElementById('applicationDate').value;
+            application.completionDate = document.getElementById('completionDate').value;
+            application.status = document.getElementById('status').value;
+            application.insuranceType = document.getElementById('insuranceType').value;
+            application.receiptNumber = document.getElementById('receiptNumber').value;
+            application.paymentAmount = document.getElementById('paymentAmount').value;
+            application.paymentDate = document.getElementById('paymentDate').value;
+            
+            saveApplications(applications);
+            loadApplications();
+            
+            showAlert('Permohonan berjaya dikemaskini!', 'success');
+            cancelEdit();
+        });
+        
+        // Batal edit
+        document.getElementById('cancelBtn').addEventListener('click', cancelEdit);
+        
+        function cancelEdit() {
+            document.getElementById('registrationForm').reset();
+            document.getElementById('applicationDate').valueAsDate = new Date();
+            
+            document.getElementById('submitBtn').style.display = 'inline-block';
+            document.getElementById('updateBtn').style.display = 'none';
+            document.getElementById('cancelBtn').style.display = 'none';
+            document.getElementById('jpnInfo').style.display = 'none';
+            
+            editIndex = null;
+        }
+        
+        // Padam permohonan
+        function deleteApplication(index) {
+            if (confirm('Adakah anda pasti ingin memadam permohonan ini?')) {
+                const applications = getApplications();
+                applications.splice(index, 1);
+                saveApplications(applications);
+                loadApplications();
+                
+                showAlert('Permohonan berjaya dipadam!', 'success');
+                
+                if (editIndex === index) {
+                    cancelEdit();
+                }
+            }
+        }
+        
+        // Semak JPN untuk permohonan sedia ada
+        function verifyExistingApplication(index) {
+            const applications = getApplications();
+            const application = applications[index];
+            
+            document.getElementById('icNumber').value = application.icNumber;
+            verifyICWithJPN();
+            
+            document.getElementById('registrationForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Cetak laporan individu
+        function printApplication(index) {
+            const applications = getApplications();
+            const application = applications[index];
+            
+            document.getElementById('printRefNo').textContent = application.referenceNumber;
+            document.getElementById('printIC').textContent = application.icNumber;
+            document.getElementById('printPatientName').textContent = application.patientName;
+            document.getElementById('printReportType').textContent = application.reportType;
+            document.getElementById('printDoctorName').textContent = application.doctorName;
+            document.getElementById('printDoctorSig').textContent = application.doctorName;
+            document.getElementById('printAppDate').textContent = application.applicationDate;
+            document.getElementById('printCompDate').textContent = application.completionDate || 'Belum Siap';
+            document.getElementById('printStatus').textContent = application.status;
+            document.getElementById('printInsurance').textContent = application.insuranceType || 'Tiada';
+            
+            let paymentInfo = 'Tiada';
+            if (application.receiptNumber && application.paymentAmount) {
+                paymentInfo = `No. Resit: ${application.receiptNumber}, Jumlah: RM ${parseFloat(application.paymentAmount).toFixed(2)}`;
+                if (application.paymentDate) {
+                    paymentInfo += `, Tarikh: ${application.paymentDate}`;
+                }
+            }
+            document.getElementById('printPayment').textContent = paymentInfo;
+            
+            const now = new Date();
+            document.getElementById('printDate').textContent = now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY');
+            
+            document.getElementById('printSection').style.display = 'block';
+            window.print();
+            document.getElementById('printSection').style.display = 'none';
+            
+            showAlert('Laporan sedang dicetak...', 'success');
+        }
+        
+        // Fungsi carian
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const applications = getApplications();
+            const applicationsList = document.getElementById('applicationsList');
+            
+            applicationsList.innerHTML = '';
+            
+            const filteredApplications = applications.filter(app => 
+                app.icNumber.toLowerCase().includes(searchTerm) || 
+                app.referenceNumber.toLowerCase().includes(searchTerm) ||
+                app.patientName.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredApplications.length === 0) {
+                applicationsList.innerHTML = '<tr><td colspan="9" style="text-align: center;">Tiada permohonan ditemui.</td></tr>';
+                return;
+            }
+            
+            filteredApplications.forEach((application, index) => {
+                const originalIndex = applications.findIndex(app => app.referenceNumber === application.referenceNumber);
+                const row = document.createElement('tr');
+                
+                let statusClass = 'status-proses';
+                if (application.status === 'Ditolak') statusClass = 'status-ditolak';
+                else if (application.status === 'Siap') statusClass = 'status-siap';
+                else if (application.status === 'Dalam Proses') statusClass = 'status-proses';
+                
+                let paymentInfo = '-';
+                if (application.receiptNumber && application.paymentAmount) {
+                    paymentInfo = `<div class="payment-info">${application.receiptNumber}<br>RM ${parseFloat(application.paymentAmount).toFixed(2)}</div>`;
+                }
+                
+                row.innerHTML = `
+                    <td>${application.referenceNumber}</td>
+                    <td>${application.icNumber}</td>
+                    <td>${application.patientName}</td>
+                    <td>${application.reportType}</td>
+                    <td>${application.doctorName}</td>
+                    <td class="${statusClass}">${application.status}</td>
+                    <td>${application.applicationDate}</td>
+                    <td>${paymentInfo}</td>
+                    <td class="actions">
+                        <button class="btn-edit" onclick="editApplication(${originalIndex})">Edit</button>
+                        <button class="btn-delete" onclick="deleteApplication(${originalIndex})">Padam</button>
+                        <button class="btn-print" onclick="printApplication(${originalIndex})">Cetak</button>
+                        <button class="btn-verify" onclick="verifyExistingApplication(${originalIndex})">Semak JPN</button>
+                    </td>
+                `;
+                
+                applicationsList.appendChild(row);
+            });
+        });
+    </script>
+</body>
+</html>
+```
